@@ -28,31 +28,31 @@ const Admin = () => {
   const [avisosSha, setAvisosSha] = useState<string | null>(null);
   const [novoAviso, setNovoAviso] = useState({ titulo: "", mensagem: "" });
   const [uploading, setUploading] = useState(false);
-  const [showBirthdaySurprise, setShowBirthdaySurprise] = useState(() => {
+  const [showOctoberReminder, setShowOctoberReminder] = useState(() => {
     const now = new Date();
     if (now.getDate() !== 15 || now.getMonth() !== 9) return false;
-    return localStorage.getItem(`academic-assets-luana-surprise-${now.getFullYear()}-dismissed`) !== "true";
+    return localStorage.getItem(`academic-assets-october-15-${now.getFullYear()}-dismissed`) !== "true";
   });
 
   useEffect(() => {
-    const updateSurpriseVisibility = () => {
+    const updateReminderVisibility = () => {
       const now = new Date();
       const isOctober15 = now.getDate() === 15 && now.getMonth() === 9;
       const dismissed = localStorage.getItem(
-        `academic-assets-luana-surprise-${now.getFullYear()}-dismissed`,
+        `academic-assets-october-15-${now.getFullYear()}-dismissed`,
       ) === "true";
-      setShowBirthdaySurprise(isOctober15 && !dismissed);
+      setShowOctoberReminder(isOctober15 && !dismissed);
     };
 
-    updateSurpriseVisibility();
-    const interval = window.setInterval(updateSurpriseVisibility, 60_000);
+    updateReminderVisibility();
+    const interval = window.setInterval(updateReminderVisibility, 60_000);
     return () => window.clearInterval(interval);
   }, []);
 
-  function closeBirthdaySurprise() {
+  function closeOctoberReminder() {
     const year = new Date().getFullYear();
-    localStorage.setItem(`academic-assets-luana-surprise-${year}-dismissed`, "true");
-    setShowBirthdaySurprise(false);
+    localStorage.setItem(`academic-assets-october-15-${year}-dismissed`, "true");
+    setShowOctoberReminder(false);
   }
 
   useEffect(() => {
@@ -220,23 +220,30 @@ const Admin = () => {
           </Button>
         </div>
 
-        {showBirthdaySurprise && (
-          <div className="fixed inset-0 z-[100] flex flex-col bg-black">
-            <iframe
-              title="Surpresa de aniversário e Dia dos Professores"
-              src="/surpresa-luana.html"
-              className="min-h-0 flex-1 w-full border-0 bg-white"
-              allow="autoplay"
-            />
-            <div className="flex shrink-0 items-center justify-center gap-3 bg-black px-4 py-3">
-              <p className="text-center text-xs text-white/75">
-                Uma surpresa especial para o dia 15 de outubro.
-              </p>
-              <Button type="button" variant="secondary" size="sm" onClick={closeBirthdaySurprise}>
-                Não mostrar novamente hoje
-              </Button>
+        {showOctoberReminder && (
+          <Card className="relative border-primary/30 bg-secondary/40 p-5">
+            <div className="flex items-start gap-3 pr-8">
+              <div className="mt-0.5 rounded-lg bg-primary/10 p-2 text-primary">
+                <CalendarDays className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">Lembrete anual — 15 de outubro</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Hoje é 15 de outubro. Confira as atividades e os materiais do Academic Assets.
+                </p>
+              </div>
             </div>
-          </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Fechar lembrete"
+              onClick={closeOctoberReminder}
+              className="absolute right-3 top-3"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </Card>
         )}
 
         <Card className="p-6">
