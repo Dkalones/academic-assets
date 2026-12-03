@@ -31,16 +31,16 @@ const Admin = () => {
   const [showOctoberReminder, setShowOctoberReminder] = useState(() => {
     const now = new Date();
     if (now.getDate() !== 15 || now.getMonth() !== 9) return false;
-    return localStorage.getItem(`academic-assets-october-15-${now.getFullYear()}-dismissed`) !== "true";
+    const dayKey = `academic-assets-surpresa-luana-${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-dismissed`;
+    return localStorage.getItem(dayKey) !== "true";
   });
 
   useEffect(() => {
     const updateReminderVisibility = () => {
       const now = new Date();
       const isOctober15 = now.getDate() === 15 && now.getMonth() === 9;
-      const dismissed = localStorage.getItem(
-        `academic-assets-october-15-${now.getFullYear()}-dismissed`,
-      ) === "true";
+      const dayKey = `academic-assets-surpresa-luana-${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-dismissed`;
+      const dismissed = localStorage.getItem(dayKey) === "true";
       setShowOctoberReminder(isOctober15 && !dismissed);
     };
 
@@ -50,8 +50,9 @@ const Admin = () => {
   }, []);
 
   function closeOctoberReminder() {
-    const year = new Date().getFullYear();
-    localStorage.setItem(`academic-assets-october-15-${year}-dismissed`, "true");
+    const now = new Date();
+    const dayKey = `academic-assets-surpresa-luana-${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-dismissed`;
+    localStorage.setItem(dayKey, "true");
     setShowOctoberReminder(false);
   }
 
@@ -221,29 +222,25 @@ const Admin = () => {
         </div>
 
         {showOctoberReminder && (
-          <Card className="relative border-primary/30 bg-secondary/40 p-5">
-            <div className="flex items-start gap-3 pr-8">
-              <div className="mt-0.5 rounded-lg bg-primary/10 p-2 text-primary">
-                <CalendarDays className="h-5 w-5" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">Lembrete anual — 15 de outubro</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Hoje é 15 de outubro. Confira as atividades e os materiais do Academic Assets.
-                </p>
-              </div>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-2 sm:p-5">
+            <div className="relative h-[96vh] w-full max-w-6xl overflow-hidden rounded-xl bg-black shadow-2xl">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={closeOctoberReminder}
+                className="absolute right-3 top-3 z-10 shadow-lg"
+              >
+                Não mostrar novamente hoje
+              </Button>
+              <iframe
+                src="/surpresa-luana.html"
+                title="Surpresa de aniversário para tia Luana"
+                className="h-full w-full border-0"
+                allow="autoplay"
+              />
             </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Fechar lembrete"
-              onClick={closeOctoberReminder}
-              className="absolute right-3 top-3"
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </Card>
+          </div>
         )}
 
         <Card className="p-6">
