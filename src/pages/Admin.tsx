@@ -7,7 +7,6 @@ import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Lock, LogOut, Upload, Trash2, KeyRound, Plus, Loader2, FileText, ShieldCheck,
-  X,
 } from "lucide-react";
 import { authStore } from "@/lib/auth";
 import {
